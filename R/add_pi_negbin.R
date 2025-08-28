@@ -135,9 +135,11 @@ get_sim_response_nb <- function(df, fit, nSims){
     inverselink <- fit$family$linkinv
     sims <- get_negbin_sims(fit, nSims)
     sim_response <- matrix(0, ncol = nSims, nrow = nPreds)
+    
+    offset <- if (is.null(fit$offset)) 0 else fit$offset
 
     for (i in 1:nSims){
-        yhat <- inverselink(modmat %*% sims@coef[i,])
+        yhat <- inverselink((modmat %*% sims@coef[i,]) + offset)
         sim_response[,i] <- rnegbin(n = nPreds,
                                     mu = yhat,
                                     theta = fit$theta)
