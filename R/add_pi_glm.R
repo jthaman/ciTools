@@ -123,9 +123,10 @@ get_sim_response <- function(df, fit, nSims){
     overdisp <- summary(fit)$dispersion
     sims <- arm::sim(fit, n.sims = nSims)
     sim_response <- matrix(NA, ncol = nSims, nrow = nPreds)
+    offset <- if (is.null(fit$offset)) 0 else fit$offset
 
     for (i in 1:nSims){
-        yhat <- inverselink(modmat %*% sims@coef[i,])
+        yhat <- inverselink((modmat %*% sims@coef[i,]) + offset)
         if(response_distr == "poisson"){
             sim_response[,i] <- rpois(n = nPreds,
                                       lambda = yhat)
@@ -142,13 +143,13 @@ get_sim_response <- function(df, fit, nSims){
                                        rate = 1/(yhat *overdisp))
         }
         if(response_distr == "binomial"){
-            yhat <- inverselink(modmat %*% sims@coef[i,]) * fit$prior.weights
+            yhat <- inverselink((modmat %*% sims@coef[i,]) + offset) * fit$prior.weights
             sim_response[,i] <- rbinom(n = nPreds,
                                        size = fit$prior.weights,
                                        prob = yhat / fit$prior.weights)
         }
         if(response_distr == "gaussian"){
-            yhat <- inverselink(modmat %*% sims@coef[i,])
+            yhat <- inverselink((modmat %*% sims@coef[i,]) + offset)
             sim_response[,i] <- rnorm(n = nPreds,
                                       mean = yhat,
                                       sd = sqrt(overdisp))
