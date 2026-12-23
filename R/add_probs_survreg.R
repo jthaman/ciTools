@@ -157,9 +157,7 @@ add_probs.survreg <- function(df, fit, q,
 }
 
 survreg_calc_probs <- function(df, fit, q, comparison){
-    form <- formula(fit)
-    m <- model.frame(form, df)
-    mat <- model.matrix(form, m)
+    mat <- get_model_matrix(df, fit)
 
     dist <- survival::survreg.distributions[[fit$dist]][["dist"]]
     fn_list <- survival::survreg.distributions[[dist]][["density"]]

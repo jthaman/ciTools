@@ -33,7 +33,8 @@ Suggests:
     ggplot2,
     knitr,
     rmarkdown,
-    SPREDA
+    SPREDA,
+    testthat
 VignetteBuilder:
     rmarkdown,
     knitr

@@ -50,6 +50,15 @@ get_x_matrix_mermod <- function(df, fit){
     mat
 }
 
+get_model_matrix <- function(df, fit){
+    if (inherits(fit, "survreg")) {
+        return(model.matrix(fit, data = df))
+    }
+    tt <- delete.response(terms(fit))
+    mf <- model.frame(tt, df, xlev = fit$xlevels)
+    model.matrix(tt, mf, contrasts.arg = fit$contrasts)
+}
+
 
 
 get_prediction_se_mermod <- function(df, fit){
