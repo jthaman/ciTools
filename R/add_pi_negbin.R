@@ -130,7 +130,7 @@ get_negbin_sims <- function(fit, nSims) {
 ## link get_sim_response, but only for negative binomial model
 get_sim_response_nb <- function(df, fit, nSims){
     nPreds <- NROW(df)
-    modmat <- model.matrix(fit, data = df)
+    modmat <- get_model_matrix(df, fit)
     response_distr <- fit$family$family
     inverselink <- fit$family$linkinv
     sims <- get_negbin_sims(fit, nSims)
